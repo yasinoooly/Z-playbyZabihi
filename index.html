@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Z Play - Ultimate Premium Music Experience</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-wrapper">
+        
+        <!-- Premium Cyberpunk Sidebar -->
+        <aside class="sidebar-premium" id="app-sidebar">
+            <div class="brand-zone">
+                <div class="logo-neon-icon"><i class="fa-solid fa-bolt"></i></div>
+                <h2>Z Play</h2>
+                <button class="close-sidebar-btn" id="sidebar-close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#" class="nav-item active" data-target="page-home"><i class="fa-solid fa-house"></i> <span>Home</span></a>
+                <a href="#" class="nav-item" data-target="page-search"><i class="fa-solid fa-magnifying-glass"></i> <span>Search</span></a>
+                <a href="#" class="nav-item" data-target="page-library"><i class="fa-solid fa-wave-square"></i> <span>Your Library</span></a>
+                <a href="#" class="nav-item" data-target="page-liked"><i class="fa-solid fa-heart"></i> <span>Liked Songs</span></a>
+            </nav>
+
+            <div class="sidebar-art-card">
+                <img id="sidebar-dynamic-art" src="https://picsum.photos/id/28/300/300" alt="Current Album Cover">
+                <div class="glow-overlay"></div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-viewport">
+            
+            <!-- Header -->
+            <header class="glass-header">
+                <div class="header-left">
+                    <button class="icon-btn-neon" id="hamburger-trigger"><i class="fa-solid fa-bars"></i></button>
+                    <button class="icon-btn-neon" id="theme-toggle-btn"><i class="fa-solid fa-sun"></i></button>
+                </div>
+                
+                <div class="search-premium">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="global-search" placeholder="Search...">
+                    <button id="clear-search-btn" class="clear-search-icon" style="display: none;"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <div class="header-right">
+                    <button class="icon-btn-neon" id="settings-trigger"><i class="fa-solid fa-gear"></i></button>
+                    <div class="profile-neon" id="profile-trigger">
+                        <img src="https://api.dicebear.com/7.x/bottts-neutral/svg?seed=yasin&backgroundColor=b6e3f4,c0aede,d1d4f9" alt="User Profile">
+                    </div>
+                </div>
+            </header>
+
+            <!-- PAGE 1: HOME VIEW -->
+            <div id="page-home" class="app-page active-page">
+                <section class="dashboard-section">
+                    <div class="welcome-banner">
+                        <h1>Welcome Back, Yasin Zabihi</h1>
+                        <p>Explore today's curated premium audio nodes.</p>
+                    </div>
+                    <h2>Global Featured Trends</h2>
+                    <div class="neon-track-list" id="home-tracks-container"></div>
+                </section>
+            </div>
+
+            <!-- PAGE 2: SEARCH VIEW -->
+            <div id="page-search" class="app-page">
+                <section class="dashboard-section">
+                    <h2>Search Results</h2>
+                    <p class="section-subtitle" id="search-status-text">Type in the header search bar to discover tracks...</p>
+                    <div class="neon-track-list" id="search-tracks-container"></div>
+                </section>
+            </div>
+
+            <!-- PAGE 3: LIBRARY VIEW -->
+            <div id="page-library" class="app-page">
+                <section class="dashboard-section">
+                    <h2>Your Premium Library</h2>
+                    <div class="library-stats-cards">
+                        <div class="stat-card">
+                            <h3 id="lib-total-count">52</h3>
+                            <p>Total Tracks Available</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="lib-liked-count">0</h3>
+                            <p>Liked Collections</p>
+                        </div>
+                    </div>
+                    <div class="neon-track-list" id="library-tracks-container"></div>
+                </section>
+            </div>
+
+            <!-- PAGE 4: LIKED SONGS VIEW -->
+            <div id="page-liked" class="app-page">
+                <section class="dashboard-section">
+                    <h2>Liked Songs</h2>
+                    <p class="section-subtitle" id="liked-empty-state">No heart-marked songs yet.</p>
+                    <div class="neon-track-list" id="liked-tracks-container"></div>
+                </section>
+            </div>
+
+            <!-- PAGE 5: EXTRA PROFILE -->
+            <div id="page-profile" class="app-page">
+                <section class="dashboard-section">
+                    <h2>User Space Profile</h2>
+                    <div class="profile-full-card">
+                        <img src="https://api.dicebear.com/7.x/bottts-neutral/svg?seed=yasin&backgroundColor=b6e3f4,c0aede,d1d4f9" alt="Avatar Huge" style="width: 120px; height: 120px;">
+                        <h3>Yasin Zabihi</h3>
+                        <span class="badge-premium">ULTIMATE PREMIUM</span>
+                        <p>Audio stream optimized for 24-bit Flac Master Quality.</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- PAGE 6: EXTRA SETTINGS -->
+            <div id="page-settings" class="app-page">
+                <section class="dashboard-section">
+                    <h2>Control Settings & Audio Nodes</h2>
+                    <div class="settings-grid-layout">
+                        <div class="setting-block">
+                            <h4>Equalizer Presets</h4>
+                            <p>Current Node: Cyber-Bass Booster</p>
+                        </div>
+                        <div class="setting-block">
+                            <h4>Cache Buffer size</h4>
+                            <p>512MB Allocation</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Universal Bottom Sticky Control Player -->
+    <footer class="master-player-bar">
+        <div class="player-track-info">
+            <div class="avatar-holder">
+                <img id="current-art" src="https://picsum.photos/id/1/400/400" alt="Active Track Art">
+            </div>
+            <div class="details">
+                <h4 id="current-title">Select a Song</h4>
+                <p id="current-artist">Z Play Engine</p>
+            </div>
+            <button class="player-heart-btn" id="player-heart"><i class="fa-regular fa-heart"></i></button>
+        </div>
+
+        <div class="player-core-engine">
+            <div class="player-mini-controls">
+                <button class="control-icon-btn" id="mini-shuffle-btn"><i class="fa-solid fa-shuffle"></i></button>
+                <button class="control-icon-btn" id="mini-prev-btn"><i class="fa-solid fa-backward-step"></i></button>
+                <div class="center-orbital-play">
+                    <div class="orbit-glow"></div>
+                    <button class="main-orbit-trigger" id="master-play-trigger"><i class="fa-solid fa-play"></i></button>
+                </div>
+                <button class="control-icon-btn" id="mini-next-btn"><i class="fa-solid fa-forward-step"></i></button>
+                <button class="control-icon-btn" id="mini-repeat-btn"><i class="fa-solid fa-repeat"></i></button>
+            </div>
+            <div class="timeline-container">
+                <span class="time-digit" id="time-current">00:00</span>
+                <div class="neon-slider-bar" id="timeline-slider">
+                    <div class="fill-progress" id="timeline-progress"></div>
+                    <div class="slider-handle" id="timeline-handle"></div>
+                </div>
+                <span class="time-digit" id="time-total">00:00</span>
+            </div>
+        </div>
+
+        <div class="player-right-utilities">
+            <button class="control-icon-btn" id="volume-icon-trigger"><i class="fa-solid fa-volume-high"></i></button>
+            <div class="vol-slider" id="volume-slider-bar">
+                <div class="vol-fill" id="volume-fill-progress"></div>
+                <div class="slider-handle" id="volume-handle"></div>
+            </div>
+            <button class="control-icon-btn" id="fullscreen-trigger-btn">
+                <i class="fa-solid fa-expand"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Popovers System -->
+    <div class="premium-popover-card" id="profile-popover">
+        <div class="popover-user-badge">
+            <img src="https://api.dicebear.com/7.x/bottts-neutral/svg?seed=yasin&backgroundColor=b6e3f4,c0aede,d1d4f9" alt="Avatar">
+            <div>
+                <h4>Yasin Zabihi</h4>
+                <span>Premium Member</span>
+            </div>
+        </div>
+        <hr class="popover-divider">
+        <button class="popover-action-item" onclick="navigateToPage('page-profile')"><i class="fa-solid fa-user-gear"></i> Profile</button>
+        <button class="popover-action-item signout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</button>
+    </div>
+
+    <div class="premium-popover-card" id="settings-popover">
+        <h3>System Audio Settings</h3>
+        <hr class="popover-divider">
+        <div class="setting-toggle-row">
+            <span>High Fidelity Audio (24-bit)</span>
+            <label class="neon-switch">
+                <input type="checkbox" checked>
+                <span class="switch-slider"></span>
+            </label>
+        </div>
+        <button class="popover-action-item" onclick="navigateToPage('page-settings')"><i class="fa-solid fa-sliders"></i> Node Config</button>
+    </div>
+
+    <!-- Fullscreen Player -->
+    <div id="fullscreen-player-modal" class="fullscreen-player-overlay">
+        <div class="fs-bg-blur" id="fs-dynamic-blur-bg"></div>
+        <div class="fs-header-nav">
+            <button class="fs-close-btn" id="fs-close-trigger"><i class="fa-solid fa-chevron-down"></i></button>
+            <div class="fs-now-playing-label">NOW PLAYING</div>
+            <button class="fs-menu-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+        </div>
+
+        <div class="fs-content-container">
+            <div class="fs-left-artwork-zone">
+                <div class="fs-main-card-art">
+                    <img id="fs-art" src="https://picsum.photos/id/1/400/400" alt="Big Album Art">
+                </div>
+            </div>
+
+            <div class="fs-right-controls-zone">
+                <div class="fs-track-meta-header">
+                    <div class="meta">
+                        <h1 id="fs-title">Select a Song</h1>
+                        <p id="fs-artist">Z Play Engine</p>
+                    </div>
+                    <button class="player-heart-btn fs-heart-sync" id="fs-heart"><i class="fa-regular fa-heart"></i></button>
+                </div>
+
+                <div class="fs-progress-wrapper">
+                    <div class="neon-slider-bar fs-slider-large" id="fs-timeline-slider">
+                        <div class="fill-progress" id="fs-timeline-progress"></div>
+                        <div class="slider-handle" id="fs-timeline-handle"></div>
+                    </div>
+                    <div class="fs-time-stamps">
+                        <span id="fs-time-current">00:00</span>
+                        <span id="fs-time-total">00:00</span>
+                    </div>
+                </div>
+
+                <div class="fs-controls-cluster">
+                    <button class="fs-utility-btn" id="fs-shuffle-btn"><i class="fa-solid fa-shuffle"></i></button>
+                    <button class="fs-skip-btn" id="fs-prev-btn"><i class="fa-solid fa-backward-step"></i></button>
+                    <div class="fs-play-orbit-wrapper">
+                        <div class="fs-orbit-glow"></div>
+                        <button class="fs-master-play-btn" id="fs-master-play-trigger"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                    <button class="fs-skip-btn" id="fs-next-btn"><i class="fa-solid fa-forward-step"></i></button>
+                    <button class="fs-utility-btn" id="fs-repeat-btn"><i class="fa-solid fa-repeat"></i></button>
+                </div>
+
+                <div class="fs-volume-footer">
+                    <i class="fa-solid fa-volume-low fs-vol-ic"></i>
+                    <div class="vol-slider fs-vol-slider-large" id="fs-volume-slider-bar">
+                        <div class="vol-fill" id="fs-volume-fill-progress"></div>
+                        <div class="slider-handle" id="fs-volume-handle"></div>
+                    </div>
+                    <i class="fa-solid fa-volume-high fs-vol-ic"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay required for mobile layout drawer context -->
+    <div class="sidebar-overlay" id="menu-overlay"></div>
+    <script src="app.js"></script>
+</body>
+</html>
